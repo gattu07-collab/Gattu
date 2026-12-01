@@ -40,16 +40,27 @@ header a:hover::after{transform:scaleX(1);transform-origin:left}
 .screen{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .7s var(--ease),visibility 0s .7s}
 .screen.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .9s var(--ease) .15s,visibility 0s}
 
-/* intro: moon hero (drawn by moon.js) */
-.moon,.moon canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* intro: face reveal (drawn by face.js) */
+#face,#face canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#face #reveal{z-index:1}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
-.peek{position:absolute;left:0;right:0;margin-inline:auto;width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#D5D8E0;background:rgba(10,14,24,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:10px 16px;border-radius:99px;white-space:nowrap;pointer-events:none;animation:fade 1s 1.2s var(--out) both}
+.hero-copy{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + clamp(90px,14vh,150px));z-index:2;pointer-events:none;color:#141414}
+.hero-copy h1{margin:0;font-family:var(--f-body);font-weight:600;text-transform:uppercase;letter-spacing:-.01em;line-height:1.04;font-size:clamp(40px,5.4vw,88px)}
+.hero-copy h1 em{font-style:normal;color:#CB314D}
+.hero-copy p{margin:26px 0 0;font-size:clamp(17px,1.6vw,24px);font-weight:600;line-height:1.35;max-width:24ch}
+.peek{position:absolute;left:0;right:0;text-align:center;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#888;z-index:3;pointer-events:none;animation:fadein 1s 1.8s both}
 .peek b{font-weight:600}.peek .t{display:none}
 @media (hover:none){.peek .m{display:none}.peek .t{display:inline}}
-#intro .hint{color:#EDE8DF}
-/* name and links turn dark over the light reveal */
-body.at-intro header{mix-blend-mode:difference;color:#fff}
-@media (max-width:760px){#intro .hint{display:none}}
+#intro .hint{color:#141414;z-index:3}
+/* opening: the page rises out of white, then the headline settles in */
+.veil{position:fixed;inset:0;background:#fff;z-index:60;pointer-events:none;animation:veil 1.4s .15s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes veil{to{opacity:0;visibility:hidden}}
+.hero-copy h1{animation:inkin 1.6s .7s cubic-bezier(.2,.7,.2,1) both}.hero-copy p{animation:fadein 1s 1.2s both}
+@keyframes inkin{from{opacity:.18;filter:blur(2px)}to{opacity:1;filter:none}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+body.at-intro .brand b{color:#CB314D;font-weight:inherit}
+@media (max-width:760px){.hero-copy h1{font-size:clamp(34px,10vw,48px)}.hero-copy p{font-size:16px;margin-top:16px}#intro .hint{display:none}}
+@media (prefers-reduced-motion:reduce){.veil{display:none}.hero-copy h1,.hero-copy p,.peek{animation:none}}
 /* intro (old) */
 #intro .in{position:absolute;inset:0;display:grid;grid-template-rows:auto 1fr auto;padding-block:calc(env(safe-area-inset-top,0px) + 40px) calc(env(safe-area-inset-bottom,0px) + 56px)}
 .name{font-family:var(--f-display);font-weight:400;font-size:clamp(48px,6.6vw,104px);line-height:1;letter-spacing:-.02em;margin:0;color:var(--title)}
@@ -136,17 +147,18 @@ body.opening .cursor{opacity:0}
 </style>
 </head>
 <body class="at-intro">
+<div class="veil" aria-hidden="true"></div>
 <div class="strip" aria-hidden="true"></div>
 <header class="gut">
-  <a class="brand" href="#" id="home">Shwetha Gattu</a>
+  <a class="brand" href="#" id="home"><b>Shwetha</b> Gattu</a>
   <nav aria-label="Main"><a class="pt" href="about.html">About</a></nav>
 </header>
 
 <main>
   <section class="screen on" id="intro" aria-label="Introduction">
-    <div id="moon" class="moon"></div>
-    <h1 class="sr">Shwetha Gattu, product designer. Every moon has its phases. So does every design: listen, sketch, wireframe, design, launch.</h1>
-    <span class="peek" aria-hidden="true"><b class="m">Move your mouse to see the design behind the moon</b><b class="t">Touch to see the design</b></span>
+    <div id="face"></div>
+    <div class="hero-copy gut"><h1>Designing <em>products</em><br>people <em>trust</em></h1><p>Product designer for healthcare, property and finance.</p></div>
+    <span class="peek" aria-hidden="true"><b class="m">Move your mouse</b><b class="t">Touch and drag</b></span>
     <span class="hint" aria-hidden="true"><i></i>Scroll</span>
   </section>
 
@@ -182,7 +194,7 @@ body.opening .cursor{opacity:0}
 
 <script>
 (function(){
-const INTRO={bg:'#0A0E18',fg:'#EDE8DF',title:'#F2D9A6'};
+const INTRO={bg:'#F3F3F3',fg:'#141414',title:'#CB314D'};
 const P=[
  {name:'Merck',href:'merck.html',img:'merck-home.webp',hero:'#D3DDDA',bg:'#E7EFED',fg:'#14211F',title:'#0F7A6E',
   desc:'A medical portal that gives healthcare professionals one trusted place for information, storage guidance and expert support.'},
@@ -250,8 +262,20 @@ function layout(){
   Object.assign(hit.style,{left:(L.cx-w/2)+'px',top:(L.cy-h/2)+'px',width:w+'px',height:h+'px'});
 }
 function hex(c){const n=parseInt(c.slice(1),16);return[(n>>16&255)/255,(n>>8&255)/255,(n&255)/255]}
+/* motion like the reference: the resting place moves with an 820ms ease (.4,0,.3,1);
+   while you scroll, the track "peeks" ahead on a soft spring (mass 2.5, tension 80, friction 24) */
+const M={from:-1.2,to:-1.2,t0:0,dur:820,base:-1.2,x:0,v:0,goal:0,last:0};
+function bez(t){ // cubic-bezier(.4,0,.3,1) solved for x
+  const x1=.4,y1=0,x2=.3,y2=1;let u=t;for(let i=0;i<6;i++){const cx=3*x1,bx=3*(x2-x1)-cx,ax=1-cx-bx,xx=((ax*u+bx)*u+cx)*u-t,dx=(3*ax*u+2*bx)*u+cx;if(Math.abs(dx)<1e-6)break;u-=xx/dx}
+  const cy=3*y1,by=3*(y2-y1)-cy,ay=1-cy-by;return((ay*u+by)*u+cy)*u}
+function motion(now){
+  if(T.target!==M.to){M.from=M.base;M.to=T.target;M.t0=now}
+  const k=Math.min(1,(now-M.t0)/M.dur);M.base=M.from+(M.to-M.from)*bez(k);
+  const dt=Math.min(.05,Math.max(.001,(now-(M.last||now))/1000))||.016;M.last=now;
+  for(let i=0;i<2;i++){const h=dt/2,acc=(-80*(M.x-M.goal)-24*M.v)/2.5;M.v+=acc*h;M.x+=M.v*h}
+  return M.base+M.x}
 function frame(now){
-  T.t=now/1000;const prev=T.pos;T.pos+=(T.target-T.pos)*(reduce||T.drag?(T.drag?.4:1):.075);T.vel+=((T.pos-prev)*12-T.vel)*.18;
+  T.t=now/1000;const prev=T.pos;if(reduce||T.drag){T.pos+=(T.target-T.pos)*(T.drag?.4:1);M.base=T.pos;M.to=T.target;M.from=T.pos;M.x=0;M.v=0}else T.pos=motion(now);T.vel+=((T.pos-prev)*12-T.vel)*.18;
   T.hov+=(T.hovT-T.hov)*.08;for(let k=0;k<3;k++)T.bgc[k]+=(T.bgt[k]-T.bgc[k])*.06;
   const vel=reduce?0:Math.max(-1,Math.min(1,T.vel));
   if(gl&&ready){
@@ -297,8 +321,8 @@ function setProject(i,dir){
   open.href=hit.href=P[i].href;hit.setAttribute('aria-label','Open the '+P[i].name+' case study');
   $('count').textContent=String(i+1).padStart(2,'0')+' / '+String(P.length).padStart(2,'0');
 }
-function go(n){
-  n=Math.max(0,Math.min(P.length+1,n));if(n===step||busy)return;
+function go(n,force){
+  n=Math.max(0,Math.min(P.length+1,n));if(n===step||(busy&&!force))return;
   const from=step,dir=n>from?1:-1;step=n;busy=true;setTimeout(()=>busy=false,reduce?250:1000);
   const s=secOf(n);Object.entries(screens).forEach(([k,el])=>{const on=k===s;el.classList.toggle('on',on);el.inert=!on;on?el.removeAttribute('aria-hidden'):el.setAttribute('aria-hidden','true')});
   body.classList.toggle('at-intro',s==='intro');body.classList.toggle('at-work',s==='work');
@@ -306,10 +330,38 @@ function go(n){
   if(s==='work'){setProject(n-1,dir);T.target=n-1}else T.target=s==='intro'?-1.2:P.length+.2;
 }
 screens.work.inert=true;screens.contact.inert=true;
-let wl=false,wt;
-addEventListener('wheel',e=>{e.preventDefault();clearTimeout(wt);wt=setTimeout(()=>wl=false,220);if(wl||busy){wl=true;return}if(Math.abs(e.deltaY)<6)return;wl=true;go(step+(e.deltaY>0?1:-1))},{passive:false});
-let ty=null;addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});
-addEventListener('touchend',e=>{if(ty===null||T.drag||dragMoved)return;const d=ty-e.changedTouches[0].clientY;if(Math.abs(d)>40)go(step+(d>0?1:-1));ty=null});
+/* scrolling, like the reference: each gesture nudges the track (it peeks ahead),
+   and when the gesture ends it moves on by as many projects as you scrolled. The trackpad's
+   own momentum tail is ignored, so it never jitters or overshoots. */
+let gest=0,gestT=null,wl=false,wt,lockUntil=0;const hist=[];
+function realInput(d){ // true while the fingers/wheel are really moving; false for the fading momentum tail
+  const now=performance.now();hist.push({d,now});while(hist.length>16)hist.shift();
+  if(hist.length<16)return true;const old=hist.slice(0,8),neu=hist.slice(8);
+  if(neu.some(h=>Math.sign(h.d)!==Math.sign(d)))return true;
+  const a=old.reduce((s,h)=>s+Math.abs(h.d),0)/8,b=neu.reduce((s,h)=>s+Math.abs(h.d),0)/8;
+  return a<b*1.1&&b>3}
+function limitGest(g){return Math.max(-step-.35,Math.min(P.length+1-step+.35,g))}
+function endGesture(){clearTimeout(gestT);gestT=null;if(gest===0)return;
+  const g=gest;gest=0;M.goal=0;let f=Math.abs(g)>2.6?2:Math.abs(g)>.12?1:0;   // one project per swipe; only a very long scroll skips one
+  const n=Math.max(0,Math.min(P.length+1,step+Math.sign(g)*f));
+  if(n!==step){M.base+=M.x;M.from=M.base;M.x=0;M.v=0;go(n,true);lockUntil=performance.now()+650}}
+addEventListener('wheel',e=>{e.preventDefault();if(T.openI>=0)return;
+  if(reduce){clearTimeout(wt);wt=setTimeout(()=>wl=false,220);if(wl||busy){wl=true;return}if(Math.abs(e.deltaY)<6)return;wl=true;go(step+(e.deltaY>0?1:-1));return}
+  const d=e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?innerHeight:1);
+  // just after a move, ignore the rest of that swipe (and its momentum) so one swipe = one project
+  const tnow=performance.now();if(tnow<lockUntil){lockUntil=Math.max(lockUntil,tnow+200);hist.length=0;return}
+  if(!realInput(d)){if(gest!==0)endGesture();return}
+  gest=limitGest(gest+d*.0019);M.goal=vToTarget(step+gest)-vToTarget(step);
+  clearTimeout(gestT);gestT=setTimeout(endGesture,140)},{passive:false});
+function vToTarget(v){if(v<=1)return -1.2+1.2*v;if(v>=P.length)return (P.length-1)+(v-P.length)*1.2;return v-1}
+let ty=null,tlast=0,tvel=0;
+addEventListener('touchstart',e=>{if(T.drag)return;ty=e.touches[0].clientY;tlast=ty;tvel=0;gest=0},{passive:true});
+addEventListener('touchmove',e=>{if(ty===null||T.drag||reduce)return;const y=e.touches[0].clientY;tvel=tvel*.6+(tlast-y)*.4;tlast=y;
+  gest=limitGest((ty-y)/(innerHeight*.7));M.goal=vToTarget(step+gest)-vToTarget(step)},{passive:true});
+addEventListener('touchend',e=>{if(ty===null||T.drag||dragMoved){ty=null;gest=0;M.goal=0;return}const d=ty-e.changedTouches[0].clientY;ty=null;
+  if(reduce){if(Math.abs(d)>40)go(step+(d>0?1:-1));return}
+  if(Math.abs(tvel)>6&&Math.abs(gest)<.5)gest=Math.sign(tvel)*.5;   // a quick flick goes to the next project
+  if(Math.abs(gest)<.08){gest=0;M.goal=0;return}endGesture()});
 /* flick the image: grab, drag, release */
 let dragY=0,dragPos=0,dragMoved=false,lastY=0,lastT=0,flickV=0;
 function onImg(x,y){return step>0&&step<=P.length&&Math.abs(x-L.cx)<L.w/2&&Math.abs(y-L.cy)<L.h/2}
@@ -352,6 +404,6 @@ Promise.all(P.map(p=>new Promise(r=>{const im=new Image();im.onload=()=>r(im);im
 });
 })();
 </script>
-<script src="moon.js"></script>
+<script src="face.js"></script>
 </body>
 </html>
