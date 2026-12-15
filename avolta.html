@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Avolta · Shwetha Gattu</title>
+<meta name="description" content="How Shwetha Gattu redesigned the duty-free self-checkout at Avolta, Heathrow Airport.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="case.css">
+<style>:root{--accent:#8756E8;--hero:#E6DFF5}
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vw,20px)}
+.avstep{margin-top:clamp(36px,5vw,64px)}.avstep:first-child{margin-top:0}.avstep h3{font-size:clamp(24px,2.6vw,34px);margin:.2em 0 .4em}.avstep>p:not(.label){max-width:62ch}
+.flow{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0;counter-reset:s}.flow li{counter-increment:s;border:1px solid var(--line);border-radius:99px;padding:10px 18px 10px 12px;font-weight:500;background:#fff;display:flex;gap:10px;align-items:center}.flow li::before{content:counter(s);font-size:12px;font-weight:600;color:var(--accent)}.flow li:last-child{background:var(--accent);color:#fff;border-color:transparent}.flow li:last-child::before{color:#fff}
+.swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,20px)}.sw i{display:block;aspect-ratio:16/10;border-radius:6px;border:1px solid var(--line);margin-bottom:10px}.sw b{display:block;font-weight:600}.sw span{color:var(--mut);font-size:14px}
+.cards.c5{grid-template-columns:repeat(5,minmax(0,1fr))}.cards.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:980px){.cards.c5,.cards.c3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.cards.c5,.cards.c3{grid-template-columns:1fr}.photos{grid-template-columns:1fr}.swatches{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body class="static">
+<div class="readbar" aria-hidden="true"></div>
+<header class="site-head gut">
+  <a class="backlink pt" href="index.html"><svg width="16" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true"><path d="M16 6H2M7 1 2 6l5 5" stroke="currentColor" stroke-width="1.5"/></svg>Back home</a>
+  <nav aria-label="Main"><a class="pt" href="about.html">About</a></nav>
+</header>
+<main>
+<section class="hero gut"><div class="wide-wrap">
+  <h1 class="serif roll">Avolta Self-Checkout</h1>
+  <p class="sub"><span>Kiosk UX</span><span>Retail · Heathrow Airport</span></p>
+  <div class="stage"><figure class="tilt"><img src="https://framerusercontent.com/images/jwmcz2UhdUPoUMLlUpQOftCRSk.png?scale-down-to=2048" alt="Redesigned Avolta self-checkout start screen: scan your boarding pass to start"></figure></div>
+</div></section>
+<section class="intro gut"><div class="wrap">
+  <p class="label rv">About the project</p>
+  <h2 class="serif rv">Duty-free self-checkout, from frustrating to three quick steps.</h2>
+  <div class="cols"><div class="rv"><p>At Avolta’s duty-free stores in Heathrow Airport, almost every traveller I served was frustrated by the self-checkout machines. On my own initiative, I redesigned the whole flow into six screens so customers can scan, pay and go without calling for help.</p><p>I work for Avolta (World Duty Free) at Heathrow. Every day I watch travellers, from teenagers of 14 to people in their 60s, get frustrated at our self-checkout machines. Nobody asked me to fix it: I took it on myself so I could show the team a better way.</p></div><dl class="facts-list rv"><div><dt>Role</dt><dd>UX/UI Designer,<br>User Researcher</dd></div><div><dt>Type</dt><dd>Solo project</dd></div><div><dt>Tools</dt><dd>Figma</dd></div><div><dt>Platform</dt><dd>1024×768 kiosk</dd></div></dl></div>
+</div></section>
+<section class="sec gut"><div class="wrap">
+  <span class="idx rv">01</span>
+  <h2 class="h2 serif rv">A machine that fails at its one job.</h2>
+  <p class="label kicker rv">Overview</p>
+  <div class="body"><div class="pair rv"><div><p class="label">Problem</p><p>The current self-checkout interrupts customers one screen at a time with Heathrow Rewards, vouchers and Club Avolta, uses technical codes, and lumps every discount together so shoppers can’t see what was discounted or by how much. Whether a traveller is rushing for a flight or has time to spare, the machine feels slow and unfriendly, and it fails at its one job: making checkout faster.</p></div><div><p class="label">Opportunity</p><p>Self-checkout should free staff and shorten queues at the busiest moments before a flight. If every screen asks one clear question with big, obvious answers, most travellers can finish on their own. The redesign brings the number of taps needed to pay down from about six to three.</p></div></div><div class="stats"><div class="stat rv"><b class="num" data-to="14">14</b><span>screens in today’s flow</span></div><div class="stat rv"><b class="num" data-to="6">6</b><span>screens in the redesign</span></div><div class="stat rv"><b class="num" data-to="3">3</b><span>taps to pay, down from about six</span></div></div></div>
+</div></section>
+
+<section class="sec gut"><div class="wrap">
+  <span class="idx rv">02</span>
+  <h2 class="h2 serif rv">Observe, audit, define, redesign, validate.</h2>
+  <p class="label kicker rv">Design process</p>
+  <div class="body"><ol class="cards c5"><li class="card rv"><span class="n">01</span><h3>Observe</h3><p>Spoke with customers and coworkers in store and watched where people stopped, hesitated or called for help.</p></li><li class="card rv"><span class="n">02</span><h3>Audit</h3><p>Photographed every screen of the current flow and listed what frustrates customers on each one.</p></li><li class="card rv"><span class="n">03</span><h3>Define</h3><p>Turned the problems into clear goals: fewer screens, plain words, big answers, clear feedback.</p></li><li class="card rv"><span class="n">04</span><h3>Redesign</h3><p>Designed six new screens in Figma, in Avolta’s brand colours, ready for a 1024×768 kiosk.</p></li><li class="card rv"><span class="n">05</span><h3>Validate</h3><p>Compared every new screen side by side with today’s screen to check each problem is solved.</p></li></ol></div>
+</div></section>
+
+<section class="sec gut"><div class="wrap">
+  <span class="idx rv">03</span>
+  <h2 class="h2 serif rv">Watching where people get stuck.</h2>
+  <p class="label kicker rv">Research</p>
+  <div class="body"><div class="pair rv"><div><p class="label">Why are we doing this?</p><p>Self-checkout only works if customers can finish without help. Working on the shop floor, I kept seeing the same thing: people tapping the wrong button, reading airport codes they did not understand, and waving for staff at the payment step. Customers of every age, from 14 to 60, struggled in the same places.</p></div><div><p class="label">Screen audit</p><p>I spoke with many customers at the machines, talked to a couple of coworkers about where people ask for help most, and ran a few informal user interviews. I also photographed all fourteen screens of the current flow and noted every point where a customer could get stuck.</p></div></div><div class="rv"><div class="photos"><figure class="fig"><div class="frame"><img src="https://framerusercontent.com/images/5lONx8RPDIvFCKuPpXf6dAQ4.jpg?scale-down-to=760" alt="Photo of a current self-checkout screen in store" loading="lazy"></div></figure><figure class="fig"><div class="frame"><img src="https://framerusercontent.com/images/8iHzEHPPoKMjwx6iU7LnXTmU.jpg?scale-down-to=760" alt="Photo of a current self-checkout screen in store" loading="lazy"></div></figure><figure class="fig"><div class="frame"><img src="https://framerusercontent.com/images/MIcg0hWJmXPrXxABOh6nPJnzGH0.jpg?scale-down-to=760" alt="Photo of a current self-checkout screen in store" loading="lazy"></div></figure></div><p class="railhint" style="justify-content:center">Photos of today’s self-checkout screens in store</p></div></div>
+</div></section>
+
+<section class="sec gut"><div class="wrap">
+  <span class="idx rv">04</span>
+  <h2 class="h2 serif rv">Six things that go wrong.</h2>
+  <p class="label kicker rv">Key findings</p>
+  <div class="body"><ol class="cards c3"><li class="card rv"><span class="n">1</span><h3>Too many interruptions</h3><p>Heathrow Rewards, vouchers and Club Avolta each pop up on their own screen, one after another, before a customer can pay. This was the step customers complained about most.</p></li><li class="card rv"><span class="n">2</span><h3>Unclear prices and discounts</h3><p>Prices only appear after the discount, and every discount is lumped together, so shoppers can’t see what was discounted or by how much.</p></li><li class="card rv"><span class="n">3</span><h3>Technical language</h3><p>Codes such as “EK0004 &gt; XRJ &gt; DXB”, a staff-only menu on the start screen and labels like “Bank Card” and “Balance” make customers feel the machine is not for them.</p></li><li class="card rv"><span class="n">4</span><h3>Hard to type and fix mistakes</h3><p>An old phone-style keypad makes typing a flight number slow, and there is no way to change a quantity or remove an item without staff.</p></li><li class="card rv"><span class="n">5</span><h3>No clear feedback</h3><p>Nothing shows the card machine is waiting, and after paying there is no “Payment complete” screen, so people wait, unsure whether it worked.</p></li><li class="card rv"><span class="n">6</span><h3>Everyone is affected</h3><p>From teenagers of 14 to travellers in their 60s, in a rush or with time to spare, every age group got stuck in the same places. The problem is the screens, not the people.</p></li></ol><div class="callout rv"><p class="label">Hypothesis</p><p>If every screen asks one short question, uses words travellers already know and gives big, obvious answers, most customers will finish checkout on their own, faster and without calling staff.</p></div></div>
+</div></section>
+
+<section class="sec gut"><div class="wrap">
+  <span class="idx rv">05</span>
+  <h2 class="h2 serif rv">Three stages, six screens, nothing uninvited.</h2>
+  <p class="label kicker rv">The new flow</p>
+  <div class="body"><div class="prose rv"><p>Three clear stages shown at the top of every screen: Your flight, Scan items, Pay. Six screens replace the old fourteen, and nothing pops up uninvited.</p></div><ol class="flow rv"><li>Scan boarding pass</li><li>Confirm final stop</li><li>One-screen basket</li><li>Card machine</li><li>Payment complete</li></ol></div>
+</div></section>
+
+<section class="sec gut"><div class="wrap">
+  <span class="idx rv">06</span>
+  <h2 class="h2 serif rv">Each new screen next to the ones it replaces.</h2>
+  <p class="label kicker rv">Solution · Before and after</p>
+  <div class="body"><div class="prose rv"><p>Each new screen sits beside the ones it replaces, with what frustrated customers and what the new design fixes.</p></div><div class="avstep rv"><p class="label">Step 1</p><h3 class="serif">Start: scan your boarding pass</h3><p>Replaces the start screen. One clear instruction with an arrow to the scanner, a language choice in one tap, and staff tools moved behind a staff login.</p><figure class="fig"><div class="frame light"><img src="https://framerusercontent.com/images/ZwnKx2rbhAY714FZUxZzusoWXs.png?scale-down-to=2048" alt="Before and after: Start: scan your boarding pass" loading="lazy"></div></figure></div><div class="avstep rv"><p class="label">Step 2</p><h3 class="serif">No boarding pass? Find your flight</h3><p>Replaces the flight code keypad. A normal keyboard, and matching flights appear as you type so customers tap their real flight.</p><figure class="fig"><div class="frame light"><img src="https://framerusercontent.com/images/kxWjNUoIiS6XRmPstYg7bwPTxLM.png?scale-down-to=2048" alt="Before and after: No boarding pass? Find your flight" loading="lazy"></div></figure></div><div class="avstep rv"><p class="label">Step 3</p><h3 class="serif">Confirm where you’re flying</h3><p>Replaces the “final destination?” screens. The customer sees their own trip in plain city names and answers one short question with two big buttons.</p><figure class="fig"><div class="frame light"><img src="https://framerusercontent.com/images/rUcsgRTSYQCL7TfBwyEl6RQbtQ.png?scale-down-to=2048" alt="Before and after: Confirm where you’re flying" loading="lazy"></div></figure></div><div class="avstep rv"><p class="label">Step 4</p><h3 class="serif">One-screen basket</h3><p>Replaces six screens: shopping, Club Avolta, bags, Heathrow Rewards and payment choice. Basket, extras and total sit on one screen with no pop-ups. Rewards, voucher and Club Avolta are optional buttons, every discount shows the old and new price with a clear “You save” total, and one Pay button goes straight to the card machine.</p><figure class="fig"><div class="frame light"><img src="https://framerusercontent.com/images/apWiQh7LeoumHrpqbKigjpnxzA.png?scale-down-to=2048" alt="Before and after: One-screen basket" loading="lazy"></div></figure></div><div class="avstep rv"><p class="label">Step 5</p><h3 class="serif">Pay on the card machine</h3><p>A big arrow points to the real card machine, the amount is the largest thing on screen, and “Waiting for your card…” reassures customers.</p><figure class="fig"><div class="frame light"><img src="https://framerusercontent.com/images/lYs7v25RTVXexaIa11ugtuBDSA8.png?scale-down-to=2048" alt="Before and after: Pay on the card machine" loading="lazy"></div></figure></div><div class="avstep rv"><p class="label">Step 6</p><h3 class="serif">All done</h3><p>A new screen: a big tick and “Payment complete” remove any doubt, with a reminder to take items, bag and receipt before it resets.</p><figure class="fig"><div class="frame light"><img src="https://framerusercontent.com/images/TeEpHwlxEDSVmHbBenq4L7xfPE.png?scale-down-to=2048" alt="Before and after: All done" loading="lazy"></div></figure></div></div>
+</div></section>
+
+<section class="sec gut"><div class="wrap">
+  <span class="idx rv">07</span>
+  <h2 class="h2 serif rv">Designed in Avolta’s brand.</h2>
+  <p class="label kicker rv">Visual design</p>
+  <div class="body"><div class="prose rv"><p>Colours picked from avoltaworld.com so the kiosk feels part of the store: Avolta purple for actions, warm beige surfaces and green only for savings. Inter stands in for Avolta’s paid brand font, Saans.</p></div><div class="swatches"><div class="sw rv"><i style="background:#8756E8"></i><b>Avolta purple</b><span>#8756E8</span></div><div class="sw rv"><i style="background:#14161A"></i><b>Ink</b><span>#14161A</span></div><div class="sw rv"><i style="background:#1E7A4C"></i><b>Savings green</b><span>#1E7A4C</span></div><div class="sw rv"><i style="background:#F1EADF"></i><b>Warm beige</b><span>#F1EADF</span></div></div></div>
+</div></section>
+
+<section class="sec gut"><div class="wrap">
+  <span class="idx rv">08</span>
+  <h2 class="h2 serif rv">Final thoughts.</h2>
+  <p class="label kicker rv">Takeaways</p>
+  <div class="body"><ol class="cards"><li class="card rv"><span class="n">1</span><h3>Key learnings</h3><p>Small words matter. Replacing codes and system terms with the words travellers use removed more confusion than any visual change.</p></li><li class="card rv"><span class="n">2</span><h3>Project reflection</h3><p>This started as my own idea. Working in the store gave me a view most designers never get: I could see exactly where real customers stopped and why, and talk to them on the spot.</p></li><li class="card rv"><span class="n">3</span><h3>Next steps</h3><p>Present the redesign to the Avolta team at Heathrow, then test it with travellers in store and measure time to pay and how often staff are called.</p></li></ol></div>
+</div></section>
+
+<a class="fab pt" href="merck.html" data-color="#D3DDDA" aria-label="Next project: Merck"><span>Next · Merck</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 12 12 2M4 2h8v8" stroke="currentColor" stroke-width="1.6"/></svg></a>
+<a class="next gut pt" href="merck.html" data-color="#D3DDDA" style="--next-bg:#D3DDDA"><div class="wrap">
+  <p class="label">Next project</p>
+  <h2 class="nm"><span>Merck</span><span aria-hidden="true">Merck</span></h2>
+  <div><span class="go">Open case study <svg width="16" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true"><path d="M0 6h14M9 1l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></span></div>
+</div><div class="peek"><img src="cover-merck.webp" alt="" loading="lazy"></div></a>
+</main>
+<footer class="contact gut"><div class="wrap">
+  <p class="label">Say hello</p>
+  <h2 class="big">Let’s get to know each other.</h2>
+  <div class="links">
+    <a class="ul" href="https://www.linkedin.com/in/shwetha-gattu-ab0286190/">LinkedIn</a>
+    <a class="ul" href="https://www.behance.net/shwethagatb5f4">Behance</a>
+    <a class="ul" href="https://www.instagram.com/shwe.uix/">Instagram</a>
+  </div>
+  <div class="foot"><span>© 2026 Shwetha Gattu</span><a href="#" data-top>Back to top ↑</a></div>
+</div></footer>
+<div class="cursor" aria-hidden="true"><span>Drag</span></div>
+<script src="case.js"></script>
+</body>
+</html>

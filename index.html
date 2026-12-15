@@ -201,7 +201,9 @@ const P=[
  {name:'Property Advisor',href:'property-advisor.html',img:'pa-home2.webp',hero:'#D4D8DF',bg:'#2E4466',fg:'#F1ECE3',title:'#EBD9BA',
   desc:'A real estate platform with verified listings, transparent pricing and direct contact with builders, so buyers can trust what they see.'},
  {name:'Monzo',href:'monzo.html',img:'monzo-home.webp',hero:'#E4D6D3',bg:'#FFFFFF',fg:'#14233C',title:'#FF4F40',
-  desc:'A redesign of Monzo’s sign-up that tells newcomers what went wrong and how to fix it, instead of a dead end.'}
+  desc:'A redesign of Monzo’s sign-up that tells newcomers what went wrong and how to fix it, instead of a dead end.'},
+ {name:'Avolta',href:'avolta.html',img:'https://framerusercontent.com/images/jwmcz2UhdUPoUMLlUpQOftCRSk.png?scale-down-to=2048',hero:'#E6DFF5',bg:'#F1EADF',fg:'#14161A',title:'#8756E8',
+  desc:'A self-checkout redesign for Avolta’s duty-free stores at Heathrow: fourteen confusing screens became six, so travellers can scan, pay and go.'}
 ];
 const CONTACT={bg:'#141414',fg:'#F4F2EE',title:'#E9E6E1'};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -228,9 +230,9 @@ const T={pos:0,target:0,vel:0,bgc:[.05,.05,.05],bgt:[.05,.05,.05],t:0,hov:0,hovT
 let prog,U={},tex=[],imgs=[],grid,gridN=0,ready=false;
 const VS=`precision highp float;attribute vec2 a;uniform vec2 uR;uniform vec4 uRect;uniform float uBend,uRot,uVel,uT;varying vec2 vUv;varying float vDepth;
 void main(){vUv=a;vec2 p=a-.5;float x=p.x*uRect.z,y=-p.y*uRect.w;
- float z=-uBend*(p.x*p.x)*uRect.z*.55+uVel*sin(a.y*3.14159)*260.+uVel*sin(a.x*6.2832+uT*3.)*40.;
+ float z=-uBend*(p.x*p.x)*uRect.z*.55+uVel*sin(a.y*3.14159)*45.;
  float c=cos(uRot),s=sin(uRot);vec3 q=vec3(x*c+z*s,y,-x*s+z*c);
- q.y+=q.x*-.06;q.x+=y*uVel*.18;
+ q.y+=q.x*-.06;q.x+=y*uVel*.04;
  float k=1400./(1400.-q.z);vec2 sp=vec2(uRect.x+q.x*k,uRect.y-q.y*k);
  vDepth=k;gl_Position=vec4(sp.x/uR.x*2.-1.,1.-sp.y/uR.y*2.,0.,1.);}`;
 const FS=`#ifdef GL_FRAGMENT_PRECISION_HIGH
@@ -240,8 +242,8 @@ precision mediump float;
 #endif
 varying vec2 vUv;varying float vDepth;uniform sampler2D t;uniform float uTA,uRA,uTint,uVel,uHov,uT;uniform vec3 uBg;uniform vec2 uM;
 void main(){vec2 s=uRA>uTA?vec2(1.,uTA/uRA):vec2(uRA/uTA,1.);vec2 uv=(vUv-.5)*s*(.94+.06*(1.-uTint))+.5;
- float d=distance(vUv,uM);uv+=normalize(vUv-uM+.0001)*sin(d*26.-uT*5.)*.004*uHov*exp(-d*3.);
- float sh=uVel*.03;vec3 c=vec3(texture2D(t,uv+vec2(sh,0)).r,texture2D(t,uv).g,texture2D(t,uv-vec2(sh,0)).b);
+ float d=distance(vUv,uM);uv+=0.*d*uHov;
+ vec3 c=texture2D(t,uv).rgb;
  float l=dot(c,vec3(.299,.587,.114));c=mix(c,vec3(l),uTint);c=mix(c,uBg,uTint*.45);c*=.92+.08*clamp((vDepth-.9)*4.,0.,1.);gl_FragColor=vec4(c,1.);}`;
 function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(s);return s}
 function initGL(){
@@ -250,8 +252,13 @@ function initGL(){
   gridN=v.length/2;grid=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,grid);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);
   const al=gl.getAttribLocation(prog,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
   ['uR','uRect','uBend','uRot','uVel','t','uTA','uRA','uTint','uBg','uHov','uM','uT'].forEach(n=>U[n]=gl.getUniformLocation(prog,n));
-  tex=imgs.map(im=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);return t});
+  tex=imgs.map(im=>{ // copy each picture to a power-of-two size so it can use mipmaps: sharp, no shimmer when small
+    const cv=document.createElement('canvas');cv.width=2048;cv.height=1024;const cx=cv.getContext('2d');cx.imageSmoothingQuality='high';cx.drawImage(im,0,0,2048,1024);
+    const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,cv);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    const an=gl.getExtension('EXT_texture_filter_anisotropic');if(an)gl.texParameterf(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(an.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+    return t});
 }
 let L={};
 function layout(){
@@ -275,7 +282,7 @@ function motion(now){
   for(let i=0;i<2;i++){const h=dt/2,acc=(-80*(M.x-M.goal)-24*M.v)/2.5;M.v+=acc*h;M.x+=M.v*h}
   return M.base+M.x}
 function frame(now){
-  T.t=now/1000;const prev=T.pos;if(reduce||T.drag){T.pos+=(T.target-T.pos)*(T.drag?.4:1);M.base=T.pos;M.to=T.target;M.from=T.pos;M.x=0;M.v=0}else T.pos=motion(now);T.vel+=((T.pos-prev)*12-T.vel)*.18;
+  T.t=now/1000;const prev=T.pos;if(reduce||T.drag){T.pos+=(T.target-T.pos)*(T.drag?.4:1);M.base=T.pos;M.to=T.target;M.from=T.pos;M.x=0;M.v=0}else T.pos=motion(now);T.vel+=((T.pos-prev)*6-T.vel)*.12;
   T.hov+=(T.hovT-T.hov)*.08;for(let k=0;k<3;k++)T.bgc[k]+=(T.bgt[k]-T.bgc[k])*.06;
   const vel=reduce?0:Math.max(-1,Math.min(1,T.vel));
   if(gl&&ready){
@@ -287,7 +294,7 @@ function frame(now){
       const cx=L.cx+(innerWidth/2-L.cx)*o,cy=y+(innerHeight/2-y)*o,w=L.w+(innerWidth-L.w)*o,h=L.h+(innerHeight-L.h)*o;
       gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex[i]);gl.uniform1i(U.t,0);
       gl.uniform4f(U.uRect,cx*dpr,cy*dpr,w*dpr,h*dpr);
-      gl.uniform1f(U.uBend,((L.mob?.18:.32)+Math.abs(vel)*.4)*(1-o)+Math.sin(o*3.1416)*.25);gl.uniform1f(U.uRot,(L.mob?-.08:-.22-d*.05)*(1-o));gl.uniform1f(U.uVel,vel*(1-o));
+      gl.uniform1f(U.uBend,((L.mob?.18:.32)+Math.abs(vel)*.12)*(1-o)+Math.sin(o*3.1416)*.25);gl.uniform1f(U.uRot,(L.mob?-.08:-.22-d*.05)*(1-o));gl.uniform1f(U.uVel,vel*(1-o));
       gl.uniform1f(U.uTA,imgs[i].naturalWidth/imgs[i].naturalHeight);gl.uniform1f(U.uRA,w/h);gl.uniform1f(U.uTint,ad);
       gl.uniform1f(U.uHov,i===Math.round(T.pos)?T.hov:0);gl.uniform2f(U.uM,T.mx,T.my);
       gl.drawArrays(gl.TRIANGLES,0,gridN)});
@@ -333,7 +340,7 @@ screens.work.inert=true;screens.contact.inert=true;
 /* scrolling, like the reference: each gesture nudges the track (it peeks ahead),
    and when the gesture ends it moves on by as many projects as you scrolled. The trackpad's
    own momentum tail is ignored, so it never jitters or overshoots. */
-let gest=0,gestT=null,wl=false,wt,lockUntil=0;const hist=[];
+let gest=0,gestT=null,wl=false,wt,lockUntil=0,movedAt=0;const hist=[];
 function realInput(d){ // true while the fingers/wheel are really moving; false for the fading momentum tail
   const now=performance.now();hist.push({d,now});while(hist.length>16)hist.shift();
   if(hist.length<16)return true;const old=hist.slice(0,8),neu=hist.slice(8);
@@ -344,13 +351,17 @@ function limitGest(g){return Math.max(-step-.35,Math.min(P.length+1-step+.35,g))
 function endGesture(){clearTimeout(gestT);gestT=null;if(gest===0)return;
   const g=gest;gest=0;M.goal=0;let f=Math.abs(g)>2.6?2:Math.abs(g)>.12?1:0;   // one project per swipe; only a very long scroll skips one
   const n=Math.max(0,Math.min(P.length+1,step+Math.sign(g)*f));
-  if(n!==step){M.base+=M.x;M.from=M.base;M.x=0;M.v=0;go(n,true);lockUntil=performance.now()+650}}
+  if(n!==step){M.base+=M.x;M.from=M.base;M.x=0;M.v=0;go(n,true);movedAt=performance.now();lockUntil=movedAt+650}}
 addEventListener('wheel',e=>{e.preventDefault();if(T.openI>=0)return;
   if(reduce){clearTimeout(wt);wt=setTimeout(()=>wl=false,220);if(wl||busy){wl=true;return}if(Math.abs(e.deltaY)<6)return;wl=true;go(step+(e.deltaY>0?1:-1));return}
   const d=e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?innerHeight:1);
   // just after a move, ignore the rest of that swipe (and its momentum) so one swipe = one project
-  const tnow=performance.now();if(tnow<lockUntil){lockUntil=Math.max(lockUntil,tnow+200);hist.length=0;return}
-  if(!realInput(d)){if(gest!==0)endGesture();return}
+  const tnow=performance.now(),real=realInput(d);
+  if(tnow<lockUntil){ // the trackpad is still coasting from the last swipe: ignore it,
+    // unless a fresh swipe clearly starts (speeding up again) at least half a second after the move
+    if(!(real&&tnow-movedAt>450&&Math.abs(d)>12)){lockUntil=Math.max(lockUntil,tnow+120);return}
+    lockUntil=0}
+  if(!real){if(gest!==0)endGesture();return}
   gest=limitGest(gest+d*.0019);M.goal=vToTarget(step+gest)-vToTarget(step);
   clearTimeout(gestT);gestT=setTimeout(endGesture,140)},{passive:false});
 function vToTarget(v){if(v<=1)return -1.2+1.2*v;if(v>=P.length)return (P.length-1)+(v-P.length)*1.2;return v-1}
@@ -395,7 +406,7 @@ addEventListener('pointermove',e=>{tx=e.clientX;ty2=e.clientY;
 T.pos=T.target=-1.2;theme(INTRO);layout();addEventListener('resize',layout);
 /* arriving from 'See my work': open straight on the first project */
 if(location.hash==='#work'){go(1);T.pos=0;history.replaceState(null,'',location.pathname)}
-Promise.all(P.map(p=>new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=p.img}))).then(list=>{
+Promise.all(P.map(p=>new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.crossOrigin='anonymous';im.src=p.img}))).then(list=>{
   imgs=list;let ok=gl&&list.every(Boolean);
   if(ok){try{initGL()}catch(e){ok=false}}
   if(!ok){gl=null;canvas.hidden=true;const fb=$('fallback');fb.hidden=false;
